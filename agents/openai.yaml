@@ -1,0 +1,4 @@
+interface:
+  display_name: "XHS Fat Publisher"
+  short_description: "Build and prepare Xiaohongshu post packages locally"
+  default_prompt: "Use $xhs-fat-publisher to build a Xiaohongshu post package from my content and prepare the creator draft."

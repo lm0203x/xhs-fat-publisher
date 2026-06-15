@@ -1,0 +1,17 @@
+{
+  "name": "xhs-fat-publisher-skill",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Bulky self-contained Xiaohongshu draft preparation skill",
+  "scripts": {
+    "doctor": "node scripts/xhs_fat_publisher.js doctor",
+    "init": "node scripts/xhs_fat_publisher.js init",
+    "open-login": "node scripts/xhs_fat_publisher.js open-login --keep-open",
+    "build": "node scripts/xhs_fat_publisher.js build",
+    "validate": "node scripts/xhs_fat_publisher.js validate",
+    "draft-prepare": "node scripts/xhs_fat_publisher.js prepare"
+  },
+  "dependencies": {
+    "playwright": "^1.53.2"
+  }
+}
