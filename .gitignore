@@ -1,3 +1,11 @@
 node_modules/
 assets/sample-output/
 npm-debug.log*
+out/
+output/
+input/
+.env
+.env.*
+!.env.example
+**/diagnostics/
+**/playwright-profile/

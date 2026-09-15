@@ -32,7 +32,7 @@ node scripts/xhs_fat_publisher.js open-login --keep-open
 
 ## Workflow
 
-1. Run `scripts/xhs_fat_publisher.js doctor` to check Node, Playwright, and local browser profile status.
+1. Run `node scripts/xhs_fat_publisher.js doctor` to inspect Node, Playwright and local profile paths. Check `playwrightInstalled` separately: top-level `ok: true` is not a browser-readiness or login check.
 2. Run `scripts/xhs_fat_publisher.js init` once to create a default local profile and workspace.
 3. Build a package from one of these inputs:
    - `--source-file <article.md>`
@@ -40,6 +40,10 @@ node scripts/xhs_fat_publisher.js open-login --keep-open
    - `--package-dir <existing package dir>` for local regeneration
 4. Run `validate` on the package directory.
 5. Run `prepare` to open Xiaohongshu creator, upload images, fill title/body, and stop before publishing.
+
+Before first use, read [README.md](README.md) for the quickstart and current limitations. Before `prepare`, visually inspect every image and the final text. Without `--image-dir`, `build` makes solid-color placeholder PNGs, not illustrated content. Stop at local preparation until real images are supplied. Validation checks package structure and file existence, not editorial quality, image decoding or platform acceptance.
+
+`prepare` uses the first title candidate and appends tags as plain text to the body; it does not verify topic selection or remote draft persistence. Select a title by editing the first candidate in `content.md`. Do not rely on `--title-override` when rebuilding a package with existing candidates. Prefer editing `content.md` directly; rebuilding requires explicitly supplying intended images and a separate output directory to preserve edited work.
 
 ## Inputs
 
@@ -104,12 +108,14 @@ node scripts/xhs_fat_publisher.js prepare --package-dir ./out --wait-ms 20000 --
 
 ## Validation And Failure Handling
 
-- If `doctor` fails, report the missing runtime or profile issue before continuing.
+- If `doctor` reports `playwrightInstalled: false`, install dependencies before browser operations; a zero exit status alone is insufficient.
 - If `build` fails, keep partial output and report which input field is missing.
 - If `validate` fails, report the exact missing section, file, or image.
 - If `prepare` fails, keep diagnostics under `diagnostics/` and report the screenshot and HTML dump paths.
 - If `prepare` fails because the creator page redirects to login, run `open-login` first on the same local profile.
 - Do not delete the user's source file or package directory on failure.
+- After an ambiguous page/upload failure, inspect the page before retrying. Do not loop uploads. Keep browser profiles and diagnostics private; they may contain session or account information.
+- Report local validation and browser filling separately. This script cannot establish public publication or remote draft persistence.
 
 ## Boundaries
 
